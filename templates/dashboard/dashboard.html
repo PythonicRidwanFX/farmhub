@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | FarmHub{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-top">
+            <h2>Welcome, {{ request.user.username }}</h2>
+            <p>{{ profile.farm_name }} · {{ profile.get_experience_level_display }} level</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Your Selected Farm Types</h3>
+            <div class="tag-wrap">
+                {% for farm_type in selected_farm_types %}
+                    <span class="tag">{{ farm_type.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if is_beginner %}
+        <div class="guide-banner">
+            <h3>Professional Beginner Planner</h3>
+            <p>
+                This planner shows feed in kilograms, health timing, egg production planning for layers,
+                and male/female breeding planning for pigs.
+            </p>
+        </div>
+
+        <div class="auth-card" style="margin-bottom: 30px;">
+            <h3>Enter Your Startup Numbers</h3>
+            <form method="get" class="auth-form">
+                <div class="form-grid">
+                    {% if is_catfish %}
+                    <div class="form-group">
+                        <label>Catfish Fingerlings</label>
+                        {{ planner_form.catfish_count }}
+                    </div>
+                    {% endif %}
+
+                    {% if is_poultry %}
+                    <div class="form-group">
+                        <label>Poultry Birds</label>
+                        {{ planner_form.poultry_count }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Poultry Type</label>
+                        {{ planner_form.poultry_type }}
+                    </div>
+                    {% endif %}
+
+                    {% if is_piggery %}
+                    <div class="form-group">
+                        <label>Male Pigs</label>
+                        {{ planner_form.piggery_male_count }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Female Pigs</label>
+                        {{ planner_form.piggery_female_count }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-primary">Update Plan</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if catfish_plan %}
+        <div class="module-card" style="margin-bottom: 24px;">
+            <h3>{{ catfish_plan.title }}</h3>
+            <p><strong>Cycle:</strong> {{ catfish_plan.cycle }}</p>
+
+            <div class="card-grid two" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Startup Estimate</h3>
+                    <ul>
+                        <li><strong>Fingerlings:</strong> {{ catfish_plan.fish_count }}</li>
+                        <li><strong>Pond surface:</strong> {{ catfish_plan.pond_area_m2 }} m²</li>
+                        <li><strong>Planning land size:</strong> {{ catfish_plan.land_area_m2 }} m²</li>
+                        <li><strong>Expected survivors:</strong> {{ catfish_plan.expected_survivors }}</li>
+                        <li><strong>Expected harvest:</strong> {{ catfish_plan.expected_total_harvest_kg }} kg</li>
+                        <li><strong>Total feed needed:</strong> {{ catfish_plan.estimated_total_feed_kg }} kg</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Possible Pond Sizes</h3>
+                    <ul>
+                        {% for length, width in catfish_plan.suggested_sizes %}
+                            <li>{{ length }}m × {{ width }}m</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-top: 20px;">
+                <h3>Catfish Feed Schedule</h3>
+                <div class="table-wrap">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Avg Weight (g)</th>
+                                <th>Feed Rate (%)</th>
+                                <th>Daily Feed (kg)</th>
+                                <th>Weekly Feed (kg)</th>
+                                <th>Stage Total (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in catfish_plan.feed_schedule %}
+                            <tr>
+                                <td>{{ row.stage }}</td>
+                                <td>{{ row.avg_weight_g }}</td>
+                                <td>{{ row.feeding_rate_percent }}</td>
+                                <td>{{ row.daily_feed_kg }}</td>
+                                <td>{{ row.weekly_feed_kg }}</td>
+                                <td>{{ row.stage_total_feed_kg }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-grid three" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Health Schedule</h3>
+                    <ul>
+                        {% for item in catfish_plan.health_schedule %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Care Points</h3>
+                    <ul>
+                        {% for item in catfish_plan.care_points %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Weekly Guide</h3>
+                    <ul>
+                        {% for item in catfish_plan.weekly_actions %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if poultry_plan %}
+        <div class="module-card" style="margin-bottom: 24px;">
+            <h3>{{ poultry_plan.title }}</h3>
+
+            <div class="card-grid two" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Poultry Space and Feed Summary</h3>
+                    <ul>
+                        <li><strong>Birds:</strong> {{ poultry_plan.bird_count }}</li>
+                        <li><strong>Floor space:</strong> {{ poultry_plan.floor_space_sqft }} sq ft</li>
+                        <li><strong>Recommended with buffer:</strong> {{ poultry_plan.floor_space_with_buffer_sqft }} sq ft</li>
+                        <li><strong>Recommended with buffer:</strong> {{ poultry_plan.floor_space_m2 }} m²</li>
+                        <li><strong>Total feed needed:</strong> {{ poultry_plan.estimated_total_feed_kg }} kg</li>
+                    </ul>
+                </div>
+
+                {% if poultry_plan.laying_start_weeks %}
+                <div class="info-card">
+                    <h3>Egg Production Timeline</h3>
+                    <ul>
+                        <li><strong>Start laying:</strong> {{ poultry_plan.laying_start_weeks }}</li>
+                        <li><strong>About 50% production:</strong> {{ poultry_plan.fifty_percent_weeks }}</li>
+                        <li><strong>Peak production:</strong> {{ poultry_plan.peak_production_weeks }}</li>
+                        <li><strong>Peak eggs/day:</strong> {{ poultry_plan.eggs_per_day_peak }}</li>
+                        <li><strong>Peak eggs/week:</strong> {{ poultry_plan.eggs_per_week_peak }}</li>
+                        <li><strong>Peak eggs/month:</strong> {{ poultry_plan.eggs_per_month_peak }}</li>
+                        <li><strong>Normal eggs/day:</strong> {{ poultry_plan.eggs_per_day_normal }}</li>
+                        <li><strong>Normal eggs/week:</strong> {{ poultry_plan.eggs_per_week_normal }}</li>
+                        <li><strong>Normal eggs/month:</strong> {{ poultry_plan.eggs_per_month_normal }}</li>
+                        <li><strong>Projected total eggs/year:</strong> {{ poultry_plan.eggs_per_year_total }}</li>
+                    </ul>
+                    <p style="margin-top: 12px;">
+                        {{ poultry_plan.productive_sale_window }}
+                    </p>
+                </div>
+                {% else %}
+                <div class="info-card">
+                    <h3>Production Cycle</h3>
+                    <p><strong>{{ poultry_plan.cycle }}</strong></p>
+                    <p>Broilers are planned for meat production, not egg production.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="info-card" style="margin-top: 20px;">
+                <h3>Poultry Feed Schedule</h3>
+                <div class="table-wrap">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Daily Feed Per Bird (kg)</th>
+                                <th>Total Daily Feed (kg)</th>
+                                <th>Total Weekly Feed (kg)</th>
+                                <th>Stage Total (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in poultry_plan.feed_schedule %}
+                            <tr>
+                                <td>{{ row.stage }}</td>
+                                <td>{{ row.daily_feed_per_bird_kg }}</td>
+                                {% if row.total_daily_feed_kg %}
+                                    <td>{{ row.total_daily_feed_kg }}</td>
+                                    <td>{{ row.total_weekly_feed_kg }}</td>
+                                    <td>{{ row.stage_total_feed_kg }}</td>
+                                {% else %}
+                                    <td>{{ row.daily_feed_kg }}</td>
+                                    <td>{{ row.weekly_feed_kg }}</td>
+                                    <td>{{ row.stage_total_feed_kg }}</td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-grid three" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Health Schedule</h3>
+                    <ul>
+                        {% for item in poultry_plan.health_schedule %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Care Points</h3>
+                    <ul>
+                        {% for item in poultry_plan.care_points %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                {% if poultry_plan.egg_notes %}
+                <div class="info-card">
+                    <h3>Egg Notes</h3>
+                    <ul>
+                        {% for item in poultry_plan.egg_notes %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <div class="info-card">
+                    <h3>Weekly Guide</h3>
+                    <ul>
+                        {% for item in poultry_plan.health_schedule %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if piggery_plan %}
+        <div class="module-card" style="margin-bottom: 24px;">
+            <h3>{{ piggery_plan.title }}</h3>
+
+            <div class="card-grid two" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Piggery Summary</h3>
+                    <ul>
+                        <li><strong>Male pigs:</strong> {{ piggery_plan.male_count }}</li>
+                        <li><strong>Female pigs:</strong> {{ piggery_plan.female_count }}</li>
+                        <li><strong>Total pigs:</strong> {{ piggery_plan.total_pigs }}</li>
+                        <li><strong>Starter space:</strong> {{ piggery_plan.starter_space_sqft }} sq ft ({{ piggery_plan.starter_space_m2 }} m²)</li>
+                        <li><strong>Grower space:</strong> {{ piggery_plan.grower_space_sqft }} sq ft ({{ piggery_plan.grower_space_m2 }} m²)</li>
+                        <li><strong>Total feed needed:</strong> {{ piggery_plan.estimated_total_feed_kg }} kg</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Breeding and Farrowing Plan</h3>
+                    <ul>
+                        <li><strong>Female breeding note:</strong> {{ piggery_plan.breeding_ready_note }}</li>
+                        <li><strong>Pregnancy period:</strong> {{ piggery_plan.gestation_note }}</li>
+                        <li><strong>Litter planning:</strong> {{ piggery_plan.litter_note }}</li>
+                        <li><strong>Estimated piglets/round:</strong> {{ piggery_plan.estimated_min_piglets_per_round }} - {{ piggery_plan.estimated_max_piglets_per_round }}</li>
+                        <li><strong>Estimated piglets/year:</strong> {{ piggery_plan.estimated_min_yearly_piglets }} - {{ piggery_plan.estimated_max_yearly_piglets }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-top: 20px;">
+                <h3>Piggery Feed Schedule</h3>
+                <div class="table-wrap">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Daily Feed Per Pig (kg)</th>
+                                <th>Total Daily Feed (kg)</th>
+                                <th>Total Weekly Feed (kg)</th>
+                                <th>Stage Total (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in piggery_plan.feed_schedule %}
+                            <tr>
+                                <td>{{ row.stage }}</td>
+                                <td>{{ row.daily_feed_per_pig_kg }}</td>
+                                <td>{{ row.daily_feed_kg }}</td>
+                                <td>{{ row.weekly_feed_kg }}</td>
+                                <td>{{ row.stage_total_feed_kg }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-grid three" style="margin-top: 20px;">
+                <div class="info-card">
+                    <h3>Health Schedule</h3>
+                    <ul>
+                        {% for item in piggery_plan.health_schedule %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Care Points</h3>
+                    <ul>
+                        {% for item in piggery_plan.care_points %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Breeding Steps</h3>
+                    <ul>
+                        {% for item in piggery_plan.breeding_steps %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

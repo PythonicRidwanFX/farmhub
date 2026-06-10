@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Catfish Records{% endblock %}
+{% block page_title %}Catfish Records{% endblock %}
+{% block page_subtitle %}View all saved catfish farm records.{% endblock %}
+
+{% block content %}
+<div class="table-card">
+    <div class="table-wrap">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Pond Name</th>
+                    <th>Fish Count</th>
+                    <th>Feed Used</th>
+                    <th>Water Status</th>
+                    <th>Mortality</th>
+                    <th>Average Weight</th>
+                    <th>Harvest Ready</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.pond_name }}</td>
+                    <td>{{ record.fish_count }}</td>
+                    <td>{{ record.feed_used }}</td>
+                    <td>{{ record.water_status }}</td>
+                    <td>{{ record.mortality }}</td>
+                    <td>{{ record.average_weight }}</td>
+                    <td>{{ record.harvest_ready }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">No catfish records yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

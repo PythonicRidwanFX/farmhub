@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Create Account | FarmHub{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h2>Create Your FarmHub Account</h2>
+        <p>
+            Choose one or more farming types. Your dashboard will be built from what you select.
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Username</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    {{ form.phone_number }}
+                    {{ form.phone_number.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Farm Name</label>
+                    {{ form.farm_name }}
+                    {{ form.farm_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    {{ form.location }}
+                    {{ form.location.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    {{ form.experience_level }}
+                    {{ form.experience_level.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Purpose</label>
+                    {{ form.purpose }}
+                    {{ form.purpose.errors }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Farming Types</label>
+                <div class="checkbox-box">
+                    {{ form.farm_types }}
+                </div>
+                {{ form.farm_types.errors }}
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Password</label>
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary full-btn">Create Account</button>
+
+            <p class="auth-bottom">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

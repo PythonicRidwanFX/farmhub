@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Piggery Records{% endblock %}
+{% block page_title %}Piggery Records{% endblock %}
+{% block page_subtitle %}View all saved piggery farm records.{% endblock %}
+
+{% block content %}
+<div class="table-card">
+    <div class="table-wrap">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Pen Name</th>
+                    <th>Pig Count</th>
+                    <th>Feed Used</th>
+                    <th>Breeding Status</th>
+                    <th>Health Status</th>
+                    <th>Average Weight</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.pen_name }}</td>
+                    <td>{{ record.pig_count }}</td>
+                    <td>{{ record.feed_used }}</td>
+                    <td>{{ record.breeding_status }}</td>
+                    <td>{{ record.health_status }}</td>
+                    <td>{{ record.average_weight }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No piggery records yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

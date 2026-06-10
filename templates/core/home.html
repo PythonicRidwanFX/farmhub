@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}FarmHub | Smart Farming Guide and Record Platform{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <span class="badge">Smart Agriculture Platform</span>
+            <h1>Learn farming, manage records, and grow your farm with FarmHub</h1>
+            <p>
+                FarmHub helps beginners and experienced farmers manage one or more farm types
+                from one dashboard. Whether you work with catfish, poultry, piggery, goat,
+                snail, rabbit, or crops, FarmHub gives you a personalized system built around
+                what you choose.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'register' %}" class="btn-primary">Get Started</a>
+                <a href="{% url 'login' %}" class="btn-secondary">Login</a>
+            </div>
+
+            <div class="hero-points">
+                <div>Multi-farm selection</div>
+                <div>Beginner farming guide</div>
+                <div>Daily records and reports</div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <h3>Your dashboard can start with what you choose</h3>
+            <ul>
+                <li><strong>Catfish:</strong> Pond, water, feed, growth, harvest</li>
+                <li><strong>Poultry:</strong> Housing, feed, mortality, egg production</li>
+                <li><strong>Piggery:</strong> Pen records, feeding, breeding, health</li>
+                <li><strong>Goat:</strong> Feeding, breeding, health, weight</li>
+                <li><strong>Crop farming:</strong> Land, planting, fertilizer, harvest</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Why FarmHub is useful for anybody that wants to farm</h2>
+            <p>
+                FarmHub is not only for record keeping. It is also a practical guide for people
+                who want to start farming but do not know where to begin.
+            </p>
+        </div>
+
+        <div class="card-grid three">
+            <div class="info-card">
+                <h3>For beginners</h3>
+                <p>
+                    If someone has no farming idea yet, FarmHub can guide them with simple
+                    step-by-step farming information, startup direction, daily routines,
+                    and the most important things to watch first.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>For farm owners</h3>
+                <p>
+                    FarmHub helps users manage records, reduce confusion, follow activities,
+                    track feeding, monitor farm health, and improve production over time.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>For multi-farm users</h3>
+                <p>
+                    A user can choose one farm type or many farm types during registration.
+                    The dashboard then shows the actual farming modules they selected.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section light-bg">
+    <div class="container">
+        <div class="section-head">
+            <h2>Supported farming types</h2>
+            <p>You can begin with one and later add more.</p>
+        </div>
+
+        <div class="card-grid four">
+            <div class="farm-card"><h3>Catfish Farming</h3><p>Pond records, water monitoring, feed logs, mortality, harvest tracking.</p></div>
+            <div class="farm-card"><h3>Poultry Farming</h3><p>Housing, feed, vaccination, mortality, egg production, flock records.</p></div>
+            <div class="farm-card"><h3>Piggery</h3><p>Pen records, feeding, breeding, pregnancy, health, growth monitoring.</p></div>
+            <div class="farm-card"><h3>Goat Farming</h3><p>Housing, feed, breeding, kid birth records, treatment, sales.</p></div>
+            <div class="farm-card"><h3>Snail Farming</h3><p>Pen condition, feeding, egg laying, hatch rate, mortality, harvest.</p></div>
+            <div class="farm-card"><h3>Rabbit Farming</h3><p>Hutch records, feeding, breeding, litter tracking, growth, health.</p></div>
+            <div class="farm-card"><h3>Crop Farming</h3><p>Land preparation, planting, fertilizer, irrigation, pests, harvest records.</p></div>
+            <div class="farm-card"><h3>Mixed Farming</h3><p>Manage multiple farm types together from one account and dashboard.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>How FarmHub works</h2>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span>01</span>
+                <h3>Create account</h3>
+                <p>Register your account with your farm name, experience level, and purpose.</p>
+            </div>
+
+            <div class="step-card">
+                <span>02</span>
+                <h3>Choose farm types</h3>
+                <p>Select one, two, three, or many farming types that match what you want to manage.</p>
+            </div>
+
+            <div class="step-card">
+                <span>03</span>
+                <h3>Get a smart dashboard</h3>
+                <p>Your dashboard shows the exact farm sections based on what you selected.</p>
+            </div>
+
+            <div class="step-card">
+                <span>04</span>
+                <h3>Use guides and records</h3>
+                <p>Learn what to do, save your daily farm records, and monitor progress.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section light-bg">
+    <div class="container feature-layout">
+        <div>
+            <h2>What makes FarmHub a strong farming tool</h2>
+            <p>
+                A lot of people want to start farming, but they do not know the practical steps.
+                Others already farm but do not keep proper records. FarmHub solves both problems
+                by giving guide content and record tools together.
+            </p>
+            <p>
+                That means a new farmer can learn what to do first, while an existing farmer can
+                monitor the farm better, keep records properly, and make better decisions from the dashboard.
+            </p>
+        </div>
+
+        <div class="feature-list-card">
+            <ul>
+                <li>Beginner-friendly onboarding</li>
+                <li>Multi-farm dashboard support</li>
+                <li>Simple daily activity records</li>
+                <li>Production and health monitoring</li>
+                <li>Sales and farm performance tracking</li>
+                <li>Guided learning for each farm type</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container cta-card">
+        <h2>Start with one farming type or manage many together</h2>
+        <p>
+            Choose what you need, build your farm dashboard around it, and let FarmHub help you
+            learn, organize, and grow.
+        </p>
+        <a href="{% url 'register' %}" class="btn-primary">Create Account</a>
+    </div>
+</section>
+{% endblock %}

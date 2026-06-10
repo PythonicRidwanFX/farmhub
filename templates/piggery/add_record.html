@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Add Piggery Record{% endblock %}
+{% block page_title %}Add Piggery Record{% endblock %}
+{% block page_subtitle %}Save piggery feeding, breeding, and health records.{% endblock %}
+
+{% block content %}
+<div class="form-page-card">
+    <form method="post" class="record-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Save Piggery Record</button>
+    </form>
+</div>
+{% endblock %}
